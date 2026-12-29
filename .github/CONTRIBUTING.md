@@ -2,7 +2,7 @@
 
 Thanks for contributing to Universal Timestamp.
 
-1. Find or open a scoped [issue](https://github.com/mozrin/universal_timestamp/issues).
+1. Find or open a scoped [issue](https://github.com/mozrin/universal-timestamp/issues).
    Maintainers track it in the [Universal Timestamp Project](https://github.com/users/mozrin/projects/15).
 2. Start from `develop`. Use a fork if needed. For the 0.x line, name your
    branch `wip/0/<issue>-<slug>`, for example `wip/0/42-parse-fractions`.

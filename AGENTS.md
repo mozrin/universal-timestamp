@@ -3,7 +3,7 @@
 This project supports [Codex Harness 3.17.0 (Sputnik)](https://github.com/moztopia/codex/releases/tag/3.17.0).
 Apply the installed guidance and check the root `.codexignore` first.
 Use the [Universal Timestamp Project](https://github.com/users/mozrin/projects/15)
-for `mozrin/universal_timestamp`. Verify the repository link and issue scope
+for `mozrin/universal-timestamp`. Verify the repository link and issue scope
 before changes. Record the source major and use `wip/0/<issue>-<slug>` for
 the current 0.x line. Follow the [contributor guide](.github/CONTRIBUTING.md).
 

@@ -53,7 +53,7 @@ The output is `2024-12-14T03:13:21.05Z` followed by `1734146001050000000`. The f
 
 ## Testing
 
-Run `make test_c` for the core. The [wrapper guides](https://github.com/mozrin/universal_timestamp/wiki/wrappers) explain the additional toolchains and tests.
+Run `make test_c` for the core. The [wrapper guides](https://github.com/mozrin/universal-timestamp/wiki/wrappers) explain the additional toolchains and tests.
 
 ## Installation
 
@@ -103,7 +103,7 @@ gcc myapp.c $(pkg-config --cflags --libs universal_timestamp)
 
 ## Documentation
 
-The [public wiki](https://github.com/mozrin/universal_timestamp/wiki) covers parsing, clock behavior, calendar conversions and the language wrappers. See the [draft specification](https://github.com/mozrin/universal_timestamp/wiki/specification) for the format and test vectors.
+The [public wiki](https://github.com/mozrin/universal-timestamp/wiki) covers parsing, clock behavior, calendar conversions and the language wrappers. See the [draft specification](https://github.com/mozrin/universal-timestamp/wiki/specification) for the format and test vectors.
 
 ## Project Structure
 
