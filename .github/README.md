@@ -6,13 +6,13 @@ The [style guide](STYLE_GUIDE.md) covers code and documentation. Use the
 
 ## Wiki workflow
 
-The [public guide](https://github.com/mozrin/universal_timestamp/wiki) has
+The [public guide](https://github.com/mozrin/universal-timestamp/wiki) has
 its own Git history. From the repository root, check that `wiki/` is ignored
 and absent before cloning it once.
 
 ```sh
 git check-ignore -v wiki/Home.md
-git clone https://github.com/mozrin/universal_timestamp.wiki.git wiki
+git clone https://github.com/mozrin/universal-timestamp.wiki.git wiki
 git -C wiki status -sb
 ```
 

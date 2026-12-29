@@ -1,10 +1,10 @@
 [package]
 name = "universal_timestamp"
-version = "0.11.0"
+version = "0.11.1"
 edition = "2021"
 description = "Safe Rust wrapper for the Universal Timestamp C library"
 license = "MIT"
-repository = "https://github.com/mozrin/universal_timestamp"
+repository = "https://github.com/mozrin/universal-timestamp"
 
 [dependencies]
 # No external dependencies needed

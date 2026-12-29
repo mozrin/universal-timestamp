@@ -37,7 +37,7 @@ $Str = ConvertTo-UtIsoString $Nanos
 ## Testing
 
 The bundled test currently fails when importing the script directly on
-PowerShell 7.4.22. See [issue 14](https://github.com/mozrin/universal_timestamp/issues/14).
+PowerShell 7.4.22. See [issue 14](https://github.com/mozrin/universal-timestamp/issues/14).
 Use the example above to check that the input and output strings match.
 
 by-dolly
