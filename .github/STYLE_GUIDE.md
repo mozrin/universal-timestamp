@@ -19,7 +19,7 @@ This guide defines the structural and stylistic conventions shared across all Mo
 
 ## 🔖 Commit Conventions
 
-- Use semantic prefixes: `feat:`, `fix:`, `docs:`, `chore:`, etc.
+- Use a category and scope, such as `fix(parser): reject invalid dates`.
 - Use present tense, imperative voice:  
   ✔️ `Add login timeout hook`  
   ❌ `Added a timeout`
@@ -29,7 +29,7 @@ This guide defines the structural and stylistic conventions shared across all Mo
 ## 📁 Folder Layout
 
 - `.github/` contains workflows, templates, contributor guides.
-- `.wiki/` stores project documentation (from template repo).
+- `wiki/` is an ignored checkout of the project's separate GitHub wiki.
 - `src/`, `scripts/`, and `docs/` reflect purpose by name.
 
 ---
@@ -58,3 +58,5 @@ This guide defines the structural and stylistic conventions shared across all Mo
 ---
 
 This guide evolves—contributions welcome.
+
+by-dolly
