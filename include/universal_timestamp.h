@@ -1,7 +1,7 @@
 /**
  * @file universal_timestamp.h
  * @brief Universal Timestamp Library - Deterministic, cross-platform timestamps.
- * @version 0.10.0
+ * @version 0.11.0
  *
  * This library provides deterministic timestamp generation and parsing
  * conforming to the Universal Timestamp Specification (UTS).

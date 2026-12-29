@@ -17,7 +17,7 @@ from .universal_timestamp import (
     get_clock_precision,
 )
 
-__version__ = "0.10.0"
+__version__ = "0.11.0"
 
 __all__ = [
     "Timestamp",
