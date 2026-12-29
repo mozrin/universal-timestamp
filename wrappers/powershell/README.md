@@ -10,12 +10,14 @@ A PowerShell wrapper for the Universal Timestamp library.
 ## Setup
 
 1. Build the library and CLI:
-   - If you have MinGW/MSYS2: `make` (in root) and `compile.bat` (in this dir)
+   - If you have MinGW/MSYS2: `make build_c` (in root) and `compile.bat` (in this dir)
    - If you have MSVC: Run `compile.bat` from Developer Command Prompt
-2. Import the module:
+2. From this directory, load the script inside a module:
 
 ```powershell
-Import-Module .\universal_timestamp.ps1
+New-Module -Name UniversalTimestamp -ScriptBlock {
+    . ./universal_timestamp.ps1
+} | Import-Module
 ```
 
 ## Usage
@@ -34,4 +36,8 @@ $Str = ConvertTo-UtIsoString $Nanos
 
 ## Testing
 
-Run `test_pwsh.ps1`.
+The bundled test currently fails when importing the script directly on
+PowerShell 7.4.22. See [issue 14](https://github.com/mozrin/universal_timestamp/issues/14).
+Use the example above to check that the input and output strings match.
+
+by-dolly

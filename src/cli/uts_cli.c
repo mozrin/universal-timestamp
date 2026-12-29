@@ -10,7 +10,7 @@ void print_help(const char* prog) {
     printf("  now-nanos         Print current UTC timestamp (nanoseconds)\n");
     printf("  parse <str>       Parse ISO-8601 string to nanoseconds\n");
     printf("  format <nanos>    Format nanoseconds to ISO-8601 string\n");
-    printf("  version           Print library version (requires lib update, using 0.9.0)\n");
+    printf("  version           Print library version\n");
 }
 
 int main(int argc, char** argv) {
@@ -51,7 +51,7 @@ int main(int argc, char** argv) {
         ut_format(ts, buf, sizeof(buf), 1);
         printf("%s\n", buf);
     } else if (strcmp(cmd, "version") == 0) {
-        printf("0.9.0\n");
+        printf("0.10.0\n");
     } else {
         print_help(argv[0]);
         return 1;

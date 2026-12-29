@@ -60,7 +60,7 @@ coverage/
 .DS_Store
 
 # wiki
-wiki
+/wiki/
 
 # CMake
 CMakeCache.txt
