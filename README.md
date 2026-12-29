@@ -17,6 +17,10 @@ A C11 library for parsing, formatting and comparing UTC timestamps. It stores si
 - ✅ **Platform clocks** — Windows, POSIX systems and a standard C fallback
 - ✅ **Wrappers** — C++, Python, Rust, Go, Bash and PowerShell
 
+Both parsers accept instants from `1677-09-21T00:12:43.145224192Z` through
+`2262-04-11T23:47:16.854775807Z`, inclusive. A valid date outside this range
+returns `UT_ERR_OUT_OF_RANGE` and leaves the output unchanged.
+
 ## Quick Start
 
 ```c
@@ -103,7 +107,7 @@ gcc myapp.c $(pkg-config --cflags --libs universal_timestamp)
 
 ## Documentation
 
-The [public wiki](https://github.com/mozrin/universal-timestamp/wiki) covers parsing, clock behavior, calendar conversions and the language wrappers. See the [draft specification](https://github.com/mozrin/universal-timestamp/wiki/specification) for the format and test vectors.
+The [public wiki](https://github.com/mozrin/universal-timestamp/wiki) covers parsing, clock behavior, calendar conversions and the language wrappers. See the [draft specification](https://github.com/mozrin/universal-timestamp/wiki/specification) for the format and test vectors and the [changelog](CHANGELOG.md) for release history.
 
 ## Project Structure
 

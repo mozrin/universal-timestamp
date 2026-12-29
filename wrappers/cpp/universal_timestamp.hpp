@@ -1,7 +1,7 @@
 /**
  * @file universal_timestamp.hpp
  * @brief C++ wrapper for Universal Timestamp Library.
- * @version 0.11.1
+ * @version 0.12.0
  *
  * Provides idiomatic C++ classes wrapping the C API.
  */
