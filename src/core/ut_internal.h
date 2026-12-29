@@ -8,10 +8,10 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-/* Converts broken-down time to nanoseconds since epoch. */
-int64_t ut_internal_to_nanos(int year, int month, int day,
-                              int hour, int minute, int second,
-                              int64_t frac_nanos);
+/* Converts validated fields to Unix nanoseconds, leaving nanos unchanged on overflow. */
+bool ut_internal_to_nanos(int year, int month, int day,
+                          int hour, int minute, int second,
+                          int64_t frac_nanos, int64_t *nanos);
 
 /* Converts nanoseconds since epoch to broken-down time. */
 void ut_internal_from_nanos(int64_t nanos,

@@ -42,7 +42,7 @@ typedef enum {
     UT_OK = 0,                    /**< Success */
     UT_ERR_INVALID_FORMAT,        /**< String doesn't match expected pattern */
     UT_ERR_INVALID_DATE,          /**< Calendar date doesn't exist */
-    UT_ERR_OUT_OF_RANGE,          /**< Component value outside valid range */
+    UT_ERR_OUT_OF_RANGE,          /**< Component or Unix nanosecond value outside valid range */
     UT_ERR_UNSUPPORTED_OFFSET,    /**< Non-zero timezone offset in strict mode */
     UT_ERR_FRACTION_TOO_LONG,     /**< More than 9 fractional digits */
     UT_ERR_LEAP_SECOND,           /**< Leap second (SS=60) not supported */
@@ -96,7 +96,7 @@ typedef enum {
  *
  * The internal representation is a signed 64-bit integer representing
  * nanoseconds since 1970-01-01T00:00:00Z. This allows representation
- * of dates from approximately 1677 to 2262.
+ * from 1677-09-21T00:12:43.145224192Z through 2262-04-11T23:47:16.854775807Z.
  */
 
 typedef struct {
@@ -197,7 +197,7 @@ void ut_set_regression_callback(ut_regression_callback_t callback);
  * @return Number of characters written (excluding null), or -1 on error.
  *
  * @code
- * ut_timestamp_t ts = ut_from_unix_nanos(1734147201123456789);
+ * ut_timestamp_t ts = ut_from_unix_nanos(1734146001123456789);
  * char buf[UT_MAX_STRING_LEN];
  * ut_format(ts, buf, sizeof(buf), true);
  * // buf now contains "2024-12-14T03:13:21.123456789Z"
@@ -217,8 +217,9 @@ int ut_format(ut_timestamp_t ts, char *buf, size_t buf_size, bool include_nanos)
  * - Maximum 9 fractional digits
  *
  * @param str    Null-terminated timestamp string to parse.
- * @param out    Pointer to store the parsed timestamp.
- * @return UT_OK on success, error code on failure.
+ * @param out    Pointer to store the parsed timestamp. Unchanged on failure.
+ * @return UT_OK on success, UT_ERR_OUT_OF_RANGE for an unrepresentable instant,
+ *         or another error code on failure.
  *
  * @code
  * ut_timestamp_t ts;
@@ -241,8 +242,9 @@ ut_error_t ut_parse_strict(const char *str, ut_timestamp_t *out);
  * - Optional fractional seconds
  *
  * @param str    Null-terminated timestamp string to parse.
- * @param out    Pointer to store the parsed timestamp.
- * @return UT_OK on success, error code on failure.
+ * @param out    Pointer to store the parsed timestamp. Unchanged on failure.
+ * @return UT_OK on success, UT_ERR_OUT_OF_RANGE for an unrepresentable instant,
+ *         or another error code on failure.
  *
  * @code
  * ut_timestamp_t ts;
