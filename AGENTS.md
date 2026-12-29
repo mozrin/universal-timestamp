@@ -1,6 +1,7 @@
 # Universal Timestamp
 
-Apply the installed Codex Harness and check the root `.codexignore` first.
+This project supports [Codex Harness 3.17.0 (Sputnik)](https://github.com/moztopia/codex/releases/tag/3.17.0).
+Apply the installed guidance and check the root `.codexignore` first.
 Use the [Universal Timestamp Project](https://github.com/users/mozrin/projects/15)
 for `mozrin/universal_timestamp`. Verify the repository link and issue scope
 before changes. Record the source major and use `wip/0/<issue>-<slug>` for
@@ -20,12 +21,18 @@ the current 0.x line. Follow the [contributor guide](.github/CONTRIBUTING.md).
 
 ## Integration and documentation
 
-Use reviewed merge PRs into `develop`. The owner controls promotion to
-`main`. Read the source version from `universal_timestamp.pc.in` and keep
-the public headers, CLI, Python and Rust versions aligned. Classify the
-complete change against the published contract and verify the numeric tag
-on the exact accepted development merge. The historical tag `0.0.9` points
-to source declaring `0.9.0`. Preserve it.
+Use `$integrate` for private testing of finished work the invoking developer
+contributed to. Check each candidate's issue, exact tip and test results
+before combining it on a WIP branch. For `$clean-project`, defer deletion
+until the owner approves the exact refs, tips and worktrees in the cleanup
+plan. Recheck preservation and dependencies before acting.
+
+For a development release, use a reviewed merge PR into `develop`. The
+owner controls promotion to `main`. Read the source version from
+`universal_timestamp.pc.in` and keep the public headers, CLI, Python and
+Rust versions aligned. Classify the complete change against the published
+contract and verify the numeric tag on the exact accepted development merge.
+The historical tag `0.0.9` points to source declaring `0.9.0`. Preserve it.
 
 Check the public wiki for documentation impact. Use the separate ignored
 `wiki/` checkout and its actual default branch. Review and validate links,

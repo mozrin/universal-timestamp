@@ -51,7 +51,7 @@ int main(int argc, char** argv) {
         ut_format(ts, buf, sizeof(buf), 1);
         printf("%s\n", buf);
     } else if (strcmp(cmd, "version") == 0) {
-        printf("0.10.0\n");
+        printf("0.11.0\n");
     } else {
         print_help(argv[0]);
         return 1;
