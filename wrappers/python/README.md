@@ -5,30 +5,21 @@ Python bindings for the Universal Timestamp C library using ctypes.
 ## Requirements
 
 - Python 3.9+
-- The `libuniversal_timestamp` C library must be installed
+- The wrapper loads `libuniversal_timestamp.so` through ctypes.
 
 ## Installation
 
-1. First, install the C library:
+From the repository root on Linux, build the shared library and expose the
+local module to Python in the current shell.
 
-   ```bash
-   cd /path/to/universal_timestamp
-   make
-   sudo make install_c
-   ```
-
-2. Then install the Python package:
-
-   ```bash
-   cd wrappers/python
-   pip install .
-   ```
-
-   Or for development:
-
-   ```bash
-   pip install -e .
-   ```
+```sh
+mkdir -p dist
+cc -std=c11 -D_POSIX_C_SOURCE=199309L -fPIC -shared -Iinclude -Isrc \
+    src/core/ut_core.c src/ut_now.c src/ut_format.c src/ut_parse.c src/ut_calendar.c \
+    -o dist/libuniversal_timestamp.so
+export LD_LIBRARY_PATH="$PWD/dist${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export PYTHONPATH="$PWD/wrappers/python${PYTHONPATH:+:$PYTHONPATH}"
+```
 
 ## Usage
 
@@ -103,3 +94,5 @@ if prec == Precision.NANOSECOND:
 
 - `TimestampError` - Base exception with `.code` attribute
 - `ParseError` - Raised when parsing fails
+
+by-dolly
