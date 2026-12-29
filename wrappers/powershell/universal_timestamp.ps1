@@ -49,4 +49,6 @@ function ConvertTo-UtIsoString {
     & $UtsCli "format" $Nanos
 }
 
-Export-ModuleMember -Function Get-UtNow, Get-UtNowNanos, ConvertFrom-UtIsoString, ConvertTo-UtIsoString
+if ($ExecutionContext.SessionState.Module) {
+    Export-ModuleMember -Function Get-UtNow, Get-UtNowNanos, ConvertFrom-UtIsoString, ConvertTo-UtIsoString
+}

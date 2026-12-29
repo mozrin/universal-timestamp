@@ -56,7 +56,7 @@ static ut_error_t parse_timestamp(const char *str, ut_timestamp_t *out, bool str
         while (pos < len && str[pos] >= '0' && str[pos] <= '9') {
             pos++;
         }
-        int frac_len = (int)(pos - frac_start);
+        size_t frac_len = pos - frac_start;
         
         if (frac_len == 0) {
             return UT_ERR_INVALID_FORMAT;
@@ -69,7 +69,7 @@ static ut_error_t parse_timestamp(const char *str, ut_timestamp_t *out, bool str
             frac_len = 9;
         }
         
-        frac_nanos = ut_internal_parse_fraction(str + frac_start, frac_len);
+        frac_nanos = ut_internal_parse_fraction(str + frac_start, (int)frac_len);
         if (frac_nanos < 0) {
             return UT_ERR_INVALID_FORMAT;
         }
@@ -124,7 +124,9 @@ static ut_error_t parse_timestamp(const char *str, ut_timestamp_t *out, bool str
         return UT_ERR_INVALID_FORMAT;
     }
     
-    out->nanos = ut_internal_to_nanos(year, month, day, hour, minute, second, frac_nanos);
+    if (!ut_internal_to_nanos(year, month, day, hour, minute, second, frac_nanos, &out->nanos)) {
+        return UT_ERR_OUT_OF_RANGE;
+    }
     return UT_OK;
 }
 
