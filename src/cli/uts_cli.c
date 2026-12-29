@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include <inttypes.h>
 #include <universal_timestamp.h>
 
 void print_help(const char* prog) {
@@ -28,7 +29,7 @@ int main(int argc, char** argv) {
         printf("%s\n", buf);
     } else if (strcmp(cmd, "now-nanos") == 0) {
         ut_timestamp_t ts = ut_now();
-        printf("%ld\n", ut_to_unix_nanos(ts));
+        printf("%" PRId64 "\n", ut_to_unix_nanos(ts));
     } else if (strcmp(cmd, "parse") == 0) {
         if (argc < 3) {
             fprintf(stderr, "Error: missing timestamp string\n");
@@ -39,7 +40,7 @@ int main(int argc, char** argv) {
             fprintf(stderr, "Error: invalid timestamp\n");
             return 1;
         }
-        printf("%ld\n", ut_to_unix_nanos(ts));
+        printf("%" PRId64 "\n", ut_to_unix_nanos(ts));
     } else if (strcmp(cmd, "format") == 0) {
         if (argc < 3) {
             fprintf(stderr, "Error: missing nanoseconds\n");
