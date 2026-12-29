@@ -1,48 +1,25 @@
-# Overview
-This repository consists of two critical sections: the core and the wiki. Together, they establish the foundation for all Moztopia projects. Before proceeding, update your project’s `.gitignore` file to include:
+# Repository maintenance
 
-```.gitignore
-.wiki
-.github
+The [contributor guide](CONTRIBUTING.md) explains how to submit changes.
+The [style guide](STYLE_GUIDE.md) covers code and documentation. Use the
+[security policy](SECURITY.md) for private reports.
+
+## Wiki workflow
+
+The [public guide](https://github.com/mozrin/universal-timestamp/wiki) has
+its own Git history. From the repository root, check that `wiki/` is ignored
+and absent before cloning it once.
+
+```sh
+git check-ignore -v wiki/Home.md
+git clone https://github.com/mozrin/universal-timestamp.wiki.git wiki
+git -C wiki status -sb
 ```
 
-Note: You are cloning repositories *into* your existing project. If changes are made to the `main` branches of these source repositories, you’ll need to pull those updates manually. These repositories are foundational only—they do not contain project-specific structure or logic.
+For an existing checkout, verify its remote and check for local edits before
+updating. Use the wiki's default branch. Review the diff, verify examples
+against the corresponding source revision and check the navigation and images
+locally. Reconcile upstream changes before a normal push. Record both revisions
+in the parent issue.
 
-## .github
-
-From your project root, execute:
-
-```bash
-git clone https://github.com/moztopia/github .github
-```
-
-This repository provides **GitHub-specific configuration** files required for all Moztopia projects.
-
-## .wiki
-
-This setup is slightly more involved. Follow these steps to initialize the wiki:
-
-```bash
-# Step 1: Clone the global wiki template into the .wiki directory
-git clone https://github.com/moztopia/github.wiki .wiki
-
-# Step 2: Remove the existing Git history from the template
-rm -rf .wiki/.git
-
-# Step 3: Reinitialize a new Git repository for the target wiki
-cd .wiki
-git init
-git remote add origin https://github.com/moztopia/REPO_NAME.wiki.git
-
-# Step 4: Stage and commit the template content
-git add -A
-git commit -m "Initialize Standard Moztopia Project Wiki"
-
-# Step 5: Set the default branch to match GitHub Wiki's expectations
-git branch -M master
-
-# Step 6: Push the wiki content to the GitHub-hosted wiki repository
-git push --force origin master
-```
-
----
+by-dolly

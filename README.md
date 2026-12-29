@@ -1,21 +1,21 @@
-# Universal Timestamp
+# ![Universal Timestamp](assets/wordmark.png)
 
 [![C11](https://img.shields.io/badge/C-C11-blue.svg)](https://en.wikipedia.org/wiki/C11_(C_standard_revision))
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-A **deterministic, cross-platform timestamp library** for C with nanosecond precision.
+A C11 library for parsing, formatting and comparing UTC timestamps. It stores signed Unix nanoseconds and uses the platform clock for current time.
 
 ## Features
 
 - ✅ **Always UTC** — No timezone ambiguity
-- ✅ **Always ISO-8601** — `YYYY-MM-DDTHH:MM:SS.nnnnnnnnnZ`
-- ✅ **Nanosecond precision** — Full 9-digit fractional seconds
+- ✅ **UTC format** — `YYYY-MM-DDTHH:MM:SS.nnnnnnnnnZ`
+- ✅ **Nanosecond precision** — Up to nine fractional digits, with trailing zeros trimmed on output
 - ✅ **Monotonic mode** — Timestamps never go backwards
 - ✅ **Strict & lenient parsing** — Validate or be flexible
 - ✅ **Zero dependencies** — No locale, no timezone files
 - ✅ **6 calendar systems** — Gregorian, Thai, Dangi, Minguo, Japanese, ISO week
-- ✅ **20+ platforms** — Windows (PowerShell), macOS, Linux, BSD, Solaris, AIX, QNX, WASM, and more
-- ✅ **Wrappers** — C, C++, Python, Rust, Go, Bash
+- ✅ **Platform clocks** — Windows, POSIX systems and a standard C fallback
+- ✅ **Wrappers** — C++, Python, Rust, Go, Bash and PowerShell
 
 ## Quick Start
 
@@ -24,51 +24,55 @@ A **deterministic, cross-platform timestamp library** for C with nanosecond prec
 #include <stdio.h>
 
 int main(void) {
-    /* Get current UTC time */
-    ut_timestamp_t now = ut_now();
-
-    /* Format to ISO-8601 */
-    char buf[UT_MAX_STRING_LEN];
-    ut_format(now, buf, sizeof(buf), true);
-    printf("Now: %s\n", buf);
-
-    /* Parse a timestamp */
     ut_timestamp_t ts;
-    ut_error_t err = ut_parse_strict("2024-12-14T03:13:21.123456789Z", &ts);
-    if (err == UT_OK) {
-        printf("Parsed: %lld nanos\n", (long long)ut_to_unix_nanos(ts));
+    ut_error_t error = ut_parse_strict("2024-12-14T03:13:21.050Z", &ts);
+    if (error != UT_OK) {
+        fprintf(stderr, "%s\n", ut_error_string(error));
+        return 1;
     }
 
+    char text[UT_MAX_STRING_LEN];
+    if (ut_format(ts, text, sizeof(text), true) < 0) {
+        return 1;
+    }
+    printf("%s\n", text);
+    printf("%lld\n", (long long)ut_to_unix_nanos(ts));
     return 0;
 }
 ```
 
-## Building
+Save the example as `example.c` in the repository root.
 
-```bash
-make              # Build library and tests
-make test         # Run tests
-make install      # Install to /usr/local (requires sudo)
-make install PREFIX=/opt/local  # Custom prefix
+```sh
+make build_c
+cc -std=c11 -Iinclude example.c dist/libuniversal_timestamp.a -o example
+./example
 ```
+
+The output is `2024-12-14T03:13:21.05Z` followed by `1734146001050000000`. The formatter drops the trailing zero without changing the instant.
+
+## Testing
+
+Run `make test_c` for the core. The [wrapper guides](https://github.com/mozrin/universal-timestamp/wiki/wrappers) explain the additional toolchains and tests.
 
 ## Installation
 
 After building:
 
 ```bash
-sudo make install
+make install_c PREFIX="$HOME/.local"
 ```
 
 This installs:
 
-- `/usr/local/lib/libuniversal_timestamp.a`
-- `/usr/local/include/universal_timestamp.h`
-- `/usr/local/lib/pkgconfig/universal_timestamp.pc`
+- `$HOME/.local/lib/libuniversal_timestamp.a`
+- `$HOME/.local/include/universal_timestamp.h`
+- `$HOME/.local/lib/pkgconfig/universal_timestamp.pc`
 
 ### Using with pkg-config
 
 ```bash
+export PKG_CONFIG_PATH="$HOME/.local/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
 gcc myapp.c $(pkg-config --cflags --libs universal_timestamp)
 ```
 
@@ -97,9 +101,9 @@ gcc myapp.c $(pkg-config --cflags --libs universal_timestamp)
 | `ut_to_japanese_era()` | Get Japanese era and year |
 | `ut_to_iso_week()` | Get ISO week-date components |
 
-## Specification
+## Documentation
 
-See [wiki/specification.md](wiki-to-copy/specification.md) for the full Universal Timestamp Specification.
+The [public wiki](https://github.com/mozrin/universal-timestamp/wiki) covers parsing, clock behavior, calendar conversions and the language wrappers. See the [draft specification](https://github.com/mozrin/universal-timestamp/wiki/specification) for the format and test vectors.
 
 ## Project Structure
 
@@ -117,11 +121,19 @@ universal_timestamp/
 │   └── ut_calendar.c            # Calendar conversions
 ├── test/
 │   └── test.c                   # Test suite
-├── build/                       # Object files
+├── wrappers/                    # Language bindings and shell adapters
+├── assets/                      # Logo and wordmark
+├── dist/                        # Generated library and test binaries
 ├── Makefile
 └── README.md
 ```
 
+## Contributing
+
+See the [contributor guide](.github/CONTRIBUTING.md) for issues, branches and tests.
+
 ## License
 
 MIT License. See [LICENSE](LICENSE) for details.
+
+by-dolly
