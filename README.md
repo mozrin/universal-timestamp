@@ -1,4 +1,4 @@
-# Universal Timestamp
+# ![Universal Timestamp](assets/wordmark.png)
 
 [![C11](https://img.shields.io/badge/C-C11-blue.svg)](https://en.wikipedia.org/wiki/C11_(C_standard_revision))
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
