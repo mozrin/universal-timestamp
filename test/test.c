@@ -218,9 +218,52 @@ static void test_edge_dates(void) {
     
     err = ut_parse_strict("2099-12-31T23:59:59Z", &ts);
     ASSERT("parse far future", err == UT_OK);
-    
-    err = ut_parse_strict("0001-01-01T00:00:00Z", &ts);
-    ASSERT("parse year 1", err == UT_OK);
+}
+
+static void test_nanosecond_range(void) {
+    printf("\n--- test_nanosecond_range ---\n");
+
+    const struct {
+        const char *input;
+        ut_error_t expected;
+        int64_t nanos;
+    } cases[] = {
+        {"1677-09-21T00:12:43.145224192Z", UT_OK, INT64_MIN},
+        {"1677-09-21T00:12:43.145224191Z", UT_ERR_OUT_OF_RANGE, 0},
+        {"1677-09-21T00:12:43Z", UT_ERR_OUT_OF_RANGE, 0},
+        {"1677-09-21T00:12:43.2Z", UT_OK, INT64_MIN + 54775808},
+        {"2262-04-11T23:47:16.854775807Z", UT_OK, INT64_MAX},
+        {"2262-04-11T23:47:16.854775808Z", UT_ERR_OUT_OF_RANGE, 0},
+        {"2262-04-11T23:47:17Z", UT_ERR_OUT_OF_RANGE, 0},
+        {"0001-01-01T00:00:00Z", UT_ERR_OUT_OF_RANGE, 0},
+        {"9999-12-31T23:59:59Z", UT_ERR_OUT_OF_RANGE, 0},
+        {"1969-12-31T23:59:59.999999999Z", UT_OK, -1},
+    };
+
+    for (size_t i = 0; i < sizeof(cases) / sizeof(cases[0]); ++i) {
+        ut_timestamp_t strict = {42};
+        ut_timestamp_t lenient = {42};
+        ASSERT(cases[i].input, ut_parse_strict(cases[i].input, &strict) == cases[i].expected);
+        ASSERT(cases[i].input, ut_parse_lenient(cases[i].input, &lenient) == cases[i].expected);
+
+        if (cases[i].expected == UT_OK) {
+            ASSERT_EQ_INT("strict nanoseconds", strict.nanos, cases[i].nanos);
+            ASSERT_EQ_INT("lenient nanoseconds", lenient.nanos, cases[i].nanos);
+            char text[UT_MAX_STRING_LEN];
+            ASSERT("format succeeds", ut_format(strict, text, sizeof(text), true) > 0);
+            ASSERT_EQ_STR("exact round trip", text, cases[i].input);
+        } else {
+            ASSERT_EQ_INT("strict output unchanged", strict.nanos, 42);
+            ASSERT_EQ_INT("lenient output unchanged", lenient.nanos, 42);
+        }
+    }
+
+    ut_timestamp_t ts;
+    ASSERT("lenient truncation at maximum",
+           ut_parse_lenient("2262-04-11T23:47:16.8547758079", &ts) == UT_OK);
+    ASSERT_EQ_INT("truncated maximum", ts.nanos, INT64_MAX);
+    ASSERT("lenient offset below minimum",
+           ut_parse_lenient("1677-09-21T00:12:43.145224191+00:00", &ts) == UT_ERR_OUT_OF_RANGE);
 }
 
 static void test_nanosecond_formats(void) {
@@ -294,7 +337,7 @@ static void test_error_conditions(void) {
     printf("\n--- test_error_conditions ---\n");
     
     ut_error_t err;
-    ut_timestamp_t ts;
+    ut_timestamp_t ts = {0};
     char buf[UT_MAX_STRING_LEN];
     
     err = ut_parse_strict(NULL, &ts);
@@ -334,6 +377,7 @@ int main(void) {
     test_calendar();
     test_precision();
     test_edge_dates();
+    test_nanosecond_range();
     test_nanosecond_formats();
     test_japanese_era_boundaries();
     test_iso_week_boundaries();

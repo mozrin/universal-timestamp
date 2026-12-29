@@ -52,16 +52,32 @@ static int64_t days_from_epoch(int year, int month, int day) {
     return days;
 }
 
-/* Converts broken-down time to nanoseconds since epoch. */
-int64_t ut_internal_to_nanos(int year, int month, int day,
-                              int hour, int minute, int second,
-                              int64_t frac_nanos) {
+/* Converts validated fields to Unix nanoseconds, leaving nanos unchanged on overflow. */
+bool ut_internal_to_nanos(int year, int month, int day,
+                          int hour, int minute, int second,
+                          int64_t frac_nanos, int64_t *nanos) {
     int64_t days = days_from_epoch(year, month, day);
     int64_t seconds = days * SECONDS_PER_DAY
                       + (int64_t)hour * SECONDS_PER_HOUR
                       + (int64_t)minute * SECONDS_PER_MINUTE
                       + second;
-    return seconds * NANOS_PER_SECOND + frac_nanos;
+
+    const int64_t first_second = INT64_MIN / NANOS_PER_SECOND - 1;
+    if (seconds < first_second || seconds > (INT64_MAX - frac_nanos) / NANOS_PER_SECOND) {
+        return false;
+    }
+
+    /* The first representable second starts below INT64_MIN. Count from the first valid instant. */
+    if (seconds == first_second) {
+        const int64_t first_fraction = NANOS_PER_SECOND + INT64_MIN % NANOS_PER_SECOND;
+        if (frac_nanos < first_fraction) {
+            return false;
+        }
+        *nanos = INT64_MIN + (frac_nanos - first_fraction);
+    } else {
+        *nanos = seconds * NANOS_PER_SECOND + frac_nanos;
+    }
+    return true;
 }
 
 /* Converts nanoseconds since epoch to broken-down time. */
